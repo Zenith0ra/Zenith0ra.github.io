@@ -1,0 +1,171 @@
+---
+layout: null
+title: 小日子
+icon: fas fa-book-open
+order: 4
+permalink: /journal/
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="林之的个人记录：每日碎碎念、账单、睡眠与游戏消费。">
+  <title>小日子 · Zenith</title>
+  <link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/journal.js' | relative_url }}"></script>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 5.5v14M8 7h8M8 11h6"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 6a3 3 0 0 1 3-3h12v4H6a1 1 0 0 0 0 2h15v11H5a2 2 0 0 1-2-2z"/><path d="M16 13h2"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 9 9 0 1 0 20.5 14.2z"/><path d="m17 3 .6 1.4L19 5l-1.4.6L17 7l-.6-1.4L15 5l1.4-.6z"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><path d="M8 6h8a6 6 0 0 1 5.7 7.8l-1 3.1a2.4 2.4 0 0 1-4 1l-1.4-1.4H8.7l-1.4 1.4a2.4 2.4 0 0 1-4-1l-1-3.1A6 6 0 0 1 8 6z"/><path d="M7 10v4M5 12h4M16 11h.01M18 13h.01"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16M7 12h10M10 19h4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+
+  <div class="journal-shell">
+    <aside class="side-rail" aria-label="个人记录导航">
+      <a class="brand" href="#overview" aria-label="小日子首页">
+        <span class="mascot" aria-hidden="true"><span class="mascot-face"></span></span>
+        <span><strong>小日子</strong><small>ORDINARY DAYS</small></span>
+      </a>
+      <nav class="main-nav">
+        <button class="nav-item active" data-route="overview"><svg><use href="#i-home"/></svg><span>生活总览</span></button>
+        <button class="nav-item" data-route="days"><svg><use href="#i-book"/></svg><span>每日记录</span></button>
+        <button class="nav-item" data-route="ledger"><svg><use href="#i-wallet"/></svg><span>我的账单</span></button>
+        <button class="nav-item" data-route="sleep"><svg><use href="#i-moon"/></svg><span>睡眠统计</span></button>
+        <button class="nav-item" data-route="games"><svg><use href="#i-game"/></svg><span>游戏消费</span></button>
+      </nav>
+      <div class="rail-bottom">
+        <div class="tiny-note"><span class="tiny-star">✦</span><p>认真收藏那些<br>不值得发朋友圈的瞬间。</p></div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="切换明暗主题"><svg><use href="#i-sun"/></svg><span>切换氛围</span></button>
+        <a class="back-blog" href="{{ '/' | relative_url }}"><svg><use href="#i-back"/></svg>返回博客</a>
+      </div>
+    </aside>
+
+    <main class="journal-main" id="main-content">
+      <header class="topbar">
+        <div><span class="eyebrow">ZENITH'S LITTLE ARCHIVE</span><span class="topbar-divider"></span><span id="current-date-label"></span></div>
+        <div class="data-freshness"><span class="status-dot"></span><span id="updated-label">记录整理中</span></div>
+      </header>
+
+      <div class="loading-screen" id="loading-screen"><span class="loading-mascot mascot"><span class="mascot-face"></span></span><p>正在翻开这本小日子…</p></div>
+      <div class="error-screen" id="error-screen" hidden><h2>这一页暂时没有打开</h2><p id="error-message"></p><button class="btn primary" onclick="location.reload()">重新加载</button></div>
+
+      <div id="app-content" hidden>
+        <section class="view active" id="view-overview" aria-labelledby="overview-title">
+          <div class="overview-hero">
+            <div class="hero-copy">
+              <span class="handwritten-label">MY ORDINARY, MY LITTLE TREASURES</span>
+              <h1 id="overview-title">把平凡的一天，<br>收进小小的盒子里。</h1>
+              <p>一些碎碎念，一日三餐，几笔花销和每晚的月亮。<br>不必每天都很精彩，也值得认真记下来。</p>
+              <div class="hero-actions"><button class="btn primary" data-go="days">翻翻最近的记录<svg><use href="#i-arrow"/></svg></button><button class="btn ghost" data-go="ledger">看看本周账单</button></div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <span class="doodle-star s1">✦</span><span class="doodle-star s2">✧</span>
+              <div class="arch-window"><div class="arch-sky"><span class="arch-moon"></span><span class="cloud c1"></span><span class="cloud c2"></span><div class="window-hill h1"></div><div class="window-hill h2"></div></div></div>
+              <span class="art-caption">今天也有好好生活</span>
+            </div>
+          </div>
+          <div class="stat-strip" id="overview-stats"></div>
+          <div class="overview-grid">
+            <article class="card latest-paper" id="latest-day-card"></article>
+            <article class="card week-card"><div class="card-heading"><div><span class="section-kicker">ONE WEEK</span><h2>这一周的小格子</h2></div><span class="soft-badge" id="week-range-label"></span></div><div class="week-grid" id="overview-week"></div><div class="week-legend"><span><i class="dot recorded"></i>有记录</span><span><i class="dot slept"></i>睡眠达标</span><span>点击日期读当天</span></div></article>
+            <article class="card meal-card"><div class="card-heading"><div><span class="section-kicker">THREE MEALS</span><h2>最近吃了什么</h2></div><button class="text-btn" data-go="days">全部记录<svg><use href="#i-arrow"/></svg></button></div><div class="meal-list" id="overview-meals"></div></article>
+            <article class="card fragment-card"><div class="card-heading"><div><span class="section-kicker">LITTLE FRAGMENTS</span><h2>这周的小片段</h2></div></div><div id="overview-fragments"></div></article>
+            <article class="card game-snapshot"><div class="card-heading"><div><span class="section-kicker">PLAY & PAY</span><h2>快乐也有一份账单</h2></div><button class="text-btn" data-go="games">游戏消费<svg><use href="#i-arrow"/></svg></button></div><div id="overview-games"></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="view-days" aria-labelledby="days-title">
+          <div class="page-heading"><div><span class="handwritten-label">EVERY DAY DESERVES A PAGE</span><h1 id="days-title">每日记录</h1><p>不提炼中心思想，只把当天的原话好好安放。</p></div><div class="heading-stamp"><span id="diary-count">0</span><small>篇小日子</small></div></div>
+          <div class="diary-toolbar card">
+            <label class="search-box"><svg><use href="#i-search"/></svg><input type="search" id="diary-search" placeholder="搜索正文、饭菜或标签…"></label>
+            <select id="diary-topic" aria-label="按主题筛选"><option value="">全部主题</option></select>
+            <select id="diary-month" aria-label="按月筛选"><option value="">全部月份</option></select>
+            <div class="segmented" id="diary-mode"><button class="active" data-mode="timeline">时刻流</button><button data-mode="original">原文阅读</button></div>
+          </div>
+          <div class="diary-layout">
+            <aside class="diary-index card"><div class="index-heading"><span>日期索引</span><span id="diary-result-count"></span></div><div id="diary-calendar" class="mini-calendar"></div><div class="date-list" id="date-list"></div></aside>
+            <article class="diary-paper" id="diary-paper"></article>
+          </div>
+        </section>
+
+        <section class="view" id="view-ledger" aria-labelledby="ledger-title">
+          <div class="page-heading compact"><div><span class="handwritten-label">WHERE DID THE MONEY GO</span><h1 id="ledger-title">我的账单</h1><p id="ledger-scope-note">官方支付流水，统一口径，不重复计算游戏专项账单。</p></div><button class="btn ghost" id="ledger-export"><svg><use href="#i-download"/></svg>导出当前明细</button></div>
+          <div class="filter-panel card">
+            <div class="period-row"><div class="period-nav"><button class="icon-btn" id="ledger-prev" aria-label="上一周期"><svg><use href="#i-back"/></svg></button><strong id="ledger-period-label"></strong><button class="icon-btn" id="ledger-next" aria-label="下一周期"><svg><use href="#i-arrow"/></svg></button></div><div class="quick-ranges" id="ledger-presets"><button data-preset="week">本周</button><button data-preset="lastWeek" class="active">上周</button><button data-preset="month">本月</button><button data-preset="lastMonth">上月</button><button data-preset="30d">近30天</button><button data-preset="year">今年</button><button data-preset="all">全部</button></div></div>
+            <div class="filter-grid">
+              <label>开始日期<input type="date" id="ledger-start"></label><label>结束日期<input type="date" id="ledger-end"></label>
+              <label>收支类型<select id="ledger-direction"><option value="expense">仅支出</option><option value="all">收支全部</option><option value="income">仅收入</option></select></label>
+              <label>分类<select id="ledger-category"><option value="">全部分类</option></select></label>
+              <label>支付渠道<select id="ledger-source"><option value="">全部渠道</option></select></label>
+              <label>支付方式<select id="ledger-pay"><option value="">全部方式</option></select></label>
+              <label class="wide-filter">搜索商户或商品<input type="search" id="ledger-query" placeholder="例如：鹰角、麦当劳、会员…"></label>
+              <button class="btn ghost more-filter" id="ledger-more-toggle"><svg><use href="#i-filter"/></svg>更多条件</button>
+              <button class="btn ghost more-filter" id="ledger-reset">清空筛选</button>
+            </div>
+            <div class="extra-filters" id="ledger-extra" hidden><label>商户<select id="ledger-merchant"><option value="">全部商户</option></select></label><label>最低金额<input type="number" id="ledger-min" min="0" step="0.01" placeholder="¥ 0.00"></label><label>最高金额<input type="number" id="ledger-max" min="0" step="0.01" placeholder="不限"></label><label>对比口径<select id="ledger-compare"><option value="previous">对比上一周期</option><option value="year">对比去年同期</option><option value="none">不显示对比</option></select></label></div>
+          </div>
+          <div class="kpi-grid five" id="ledger-kpis"></div>
+          <div class="analytics-grid ledger-analytics">
+            <article class="card chart-card span-2"><div class="card-heading"><div><span class="section-kicker">CASH FLOW</span><h2>收支趋势</h2></div><select id="ledger-granularity"><option value="auto">自动粒度</option><option value="day">按日</option><option value="week">按周</option><option value="month">按月</option><option value="year">按年</option></select></div><div class="chart-wrap" id="ledger-trend"></div></article>
+            <article class="card"><div class="card-heading"><div><span class="section-kicker">CATEGORIES</span><h2>钱花在了哪里</h2></div></div><div id="ledger-categories"></div></article>
+            <article class="card"><div class="card-heading"><div><span class="section-kicker">CALENDAR</span><h2>消费日历</h2></div><span class="soft-badge" id="calendar-month-label"></span></div><div id="ledger-calendar"></div></article>
+            <article class="card"><div class="card-heading"><div><span class="section-kicker">MERCHANTS</span><h2>常去与常买</h2></div></div><div class="ranking-list" id="ledger-merchants"></div></article>
+            <article class="card span-2"><div class="card-heading"><div><span class="section-kicker">BUDGET</span><h2>预算小栏杆</h2></div><button class="text-btn" id="budget-settings">设置预算</button></div><div id="ledger-budget"></div></article>
+          </div>
+          <article class="card transaction-card"><div class="card-heading"><div><span class="section-kicker">EVERY SINGLE PAYMENT</span><h2>交易明细 <span class="heading-count" id="ledger-count"></span></h2></div><div class="table-note">点击行可改分类 · 左右滑动看全部列</div></div><div class="table-scroll"><table class="data-table"><thead><tr><th data-ledger-sort="t">时间</th><th data-ledger-sort="merchant">商户 / 商品</th><th data-ledger-sort="category">分类</th><th data-ledger-sort="source">渠道 / 支付</th><th class="num" data-ledger-sort="amount">金额</th></tr></thead><tbody id="ledger-rows"></tbody></table></div><div class="pagination" id="ledger-pagination"></div></article>
+        </section>
+
+        <section class="view" id="view-sleep" aria-labelledby="sleep-title">
+          <div class="page-heading compact"><div><span class="handwritten-label">GOOD NIGHT, LITTLE MOON</span><h1 id="sleep-title">睡眠统计</h1><p>每天第一行写下的昨日睡眠，会变成这里的月亮轨迹。</p></div><button class="btn ghost" id="sleep-export"><svg><use href="#i-download"/></svg>导出睡眠记录</button></div>
+          <div class="filter-panel card sleep-filter"><div class="quick-ranges" id="sleep-presets"><button data-preset="week">本周</button><button data-preset="lastWeek" class="active">上周</button><button data-preset="month">本月</button><button data-preset="30d">近30天</button><button data-preset="90d">近90天</button><button data-preset="year">今年</button><button data-preset="all">全部</button></div><label>开始日期<input type="date" id="sleep-start"></label><label>结束日期<input type="date" id="sleep-end"></label><label>统计粒度<select id="sleep-granularity"><option value="day">逐日</option><option value="week">按周平均</option><option value="month">按月平均</option></select></label><label>每日目标<input type="number" id="sleep-target" min="4" max="12" step="0.5" value="8"><span class="input-suffix">小时</span></label></div>
+          <div class="kpi-grid five" id="sleep-kpis"></div>
+          <div class="sleep-banner card" id="sleep-insight"></div>
+          <div class="analytics-grid sleep-analytics">
+            <article class="card chart-card span-2"><div class="card-heading"><div><span class="section-kicker">DURATION</span><h2>睡了多久</h2></div><span class="soft-badge" id="sleep-previous-label"></span></div><div class="chart-wrap" id="sleep-duration-chart"></div></article>
+            <article class="card"><div class="card-heading"><div><span class="section-kicker">RHYTHM</span><h2>星期几睡得更好</h2></div></div><div id="sleep-weekday"></div></article>
+            <article class="card span-2"><div class="card-heading"><div><span class="section-kicker">BEDTIME & WAKE UP</span><h2>入睡与起床轨迹</h2></div></div><div id="sleep-timeline"></div></article>
+            <article class="card"><div class="card-heading"><div><span class="section-kicker">DISTRIBUTION</span><h2>睡眠时长分布</h2></div></div><div id="sleep-distribution"></div></article>
+          </div>
+          <article class="card transaction-card"><div class="card-heading"><div><span class="section-kicker">EVERY NIGHT</span><h2>夜晚明细 <span class="heading-count" id="sleep-count"></span></h2></div><div class="table-note">左右滑动看全部列</div></div><div class="table-scroll"><table class="data-table"><thead><tr><th>睡眠日期</th><th>入睡</th><th>起床</th><th>时长</th><th>目标差</th><th>记录来源</th></tr></thead><tbody id="sleep-rows"></tbody></table></div></article>
+        </section>
+
+        <section class="view" id="view-games" aria-labelledby="games-title">
+          <div class="page-heading compact"><div><span class="handwritten-label">A LITTLE ARCHIVE OF HAPPINESS</span><h1 id="games-title">游戏消费</h1><p>从游戏本体到月卡礼包，看看快乐分别来自哪里。</p></div><button class="btn ghost" id="games-export"><svg><use href="#i-download"/></svg>导出游戏明细</button></div>
+          <div class="filter-panel card">
+            <div class="period-row"><div class="period-nav"><button class="icon-btn" id="games-prev" aria-label="上一周期"><svg><use href="#i-back"/></svg></button><strong id="games-period-label"></strong><button class="icon-btn" id="games-next" aria-label="下一周期"><svg><use href="#i-arrow"/></svg></button></div><div class="quick-ranges" id="games-presets"><button data-preset="month">本月</button><button data-preset="year">今年</button><button data-preset="lastYear">去年</button><button data-preset="all" class="active">全部时间</button><button data-preset="custom">自定义</button></div></div>
+            <div class="filter-grid game-filter-grid"><label>开始日期<input type="date" id="games-start"></label><label>结束日期<input type="date" id="games-end"></label><label>公司<select id="games-company"><option value="">全部公司</option></select></label><label>游戏<select id="games-game"><option value="">全部游戏</option></select></label><label>消费类型<select id="games-kind"><option value="">全部消费类型</option></select></label><label>游戏类型<select id="games-genre"><option value="">全部游戏类型</option></select></label><label>平台<select id="games-platform"><option value="">全部平台</option></select></label><label>来源 / 支付<select id="games-source"><option value="">全部来源</option></select></label><label class="wide-filter">搜索商品<input type="search" id="games-query" placeholder="搜索游戏、礼包、DLC…"></label><button class="text-btn" id="games-reset">重置</button></div>
+          </div>
+          <div class="kpi-grid five" id="games-kpis"></div>
+          <div class="game-podium" id="game-podium"></div>
+          <div class="analytics-grid games-analytics">
+            <article class="card chart-card span-2"><div class="card-heading"><div><span class="section-kicker">SPENDING OVER TIME</span><h2>消费时间线</h2></div><select id="games-granularity"><option value="month">按月</option><option value="week">按周</option><option value="year">按年</option></select></div><div class="chart-wrap" id="games-trend"></div></article>
+            <article class="card"><div class="card-heading"><div><span class="section-kicker">BREAKDOWN</span><h2>消费构成</h2></div><select id="games-breakdown"><option value="game">按游戏</option><option value="company">按公司</option><option value="kind">按消费类型</option><option value="genre">按游戏类型</option><option value="platform">按平台</option></select></div><div id="games-composition"></div></article>
+            <article class="card span-2"><div class="card-heading"><div><span class="section-kicker">YEAR BY YEAR</span><h2>年度对比</h2></div></div><div id="games-years"></div></article>
+            <article class="card"><div class="card-heading"><div><span class="section-kicker">TOP PURCHASES</span><h2>单笔消费排行</h2></div></div><div class="ranking-list" id="games-top"></div></article>
+          </div>
+          <article class="card transaction-card"><div class="card-heading"><div><span class="section-kicker">PURCHASE HISTORY</span><h2>游戏消费明细 <span class="heading-count" id="games-count"></span></h2></div><div class="table-note">点击表头排序 · 左右滑动看全部列</div></div><div class="table-scroll"><table class="data-table"><thead><tr><th data-games-sort="t">时间</th><th data-games-sort="game">游戏</th><th data-games-sort="company">公司</th><th>商品 / 类型</th><th data-games-sort="platform">平台 / 来源</th><th class="num" data-games-sort="amount">金额</th></tr></thead><tbody id="games-rows"></tbody></table></div><div class="pagination" id="games-pagination"></div></article>
+        </section>
+      </div>
+      <footer class="journal-footer"><span>小日子 · 把普通的生活过得有迹可循</span><span>数据仅来自主动整理的记录</span></footer>
+    </main>
+  </div>
+
+  <dialog class="app-dialog" id="transaction-dialog"><form method="dialog" class="dialog-card" id="transaction-form"><button class="dialog-close icon-btn" value="cancel" aria-label="关闭"><svg><use href="#i-close"/></svg></button><span class="section-kicker">TRANSACTION DETAIL</span><h2>这笔花销</h2><div id="transaction-detail"></div><label>本机分类<select id="transaction-category"></select></label><label class="check-label"><input type="checkbox" id="transaction-excluded">不计入账单统计</label><p class="form-note">修改仅保存在当前浏览器，不会改动原始流水文件。</p><div class="dialog-actions"><button class="btn ghost" value="cancel">取消</button><button class="btn primary" id="transaction-save" value="default">保存本机设置</button></div></form></dialog>
+  <dialog class="app-dialog" id="budget-dialog"><form method="dialog" class="dialog-card" id="budget-form"><button class="dialog-close icon-btn" value="cancel" aria-label="关闭"><svg><use href="#i-close"/></svg></button><span class="section-kicker">MONTHLY BUDGET</span><h2>给花销画一条小栏杆</h2><label>每月总预算<input type="number" id="budget-total" min="0" step="50" placeholder="例如 2000"></label><div id="budget-category-inputs"></div><p class="form-note">预算按自然月统计，仅保存在当前浏览器；留空表示不设置。</p><div class="dialog-actions"><button class="btn ghost" value="cancel">取消</button><button class="btn primary" id="budget-save" value="default">保存预算</button></div></form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

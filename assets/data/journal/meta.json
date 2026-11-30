@@ -1,0 +1,12 @@
+{
+  "title": "小日子",
+  "owner": "林之",
+  "timezone": "Asia/Shanghai",
+  "updatedAt": "2026-11-30T17:05:00+08:00",
+  "diaryRange": {"start": "2026-11-23", "end": "2026-11-29"},
+  "ledgerRange": {"start": "2026-10-30", "end": "2026-11-30"},
+  "ledgerNote": "总账统计微信、校园卡与支付宝官方流水；游戏专项账单用于跨年度分析，不重复并入总账。",
+  "sleepNote": "睡眠时长按日记首行的『昨日睡眠』计算，跨零点自动处理；缺失记录不参与平均。",
+  "gameNote": "公司按游戏运营或开发品牌归类；消费类型与游戏类型是两个独立筛选维度。",
+  "updateHint": "每周把新的日记 txt 放进 D:/Dev/Journal/New folder，然后运行 node tools/ingest_journal.js 即可并入网站。"
+}
